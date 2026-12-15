@@ -4,11 +4,7 @@
 
 **لعبة استنتاج جماعية عربية** تعمل على شبكة Wi‑Fi محلية واحدة، من **5 إلى 15 لاعباً**، بلا إنترنت وبلا حساب. جهاز أندرويد واحد يستضيف الغرفة، والبقية ينضمون بمسح رمز QR — من التطبيق أو من المتصفح مباشرة.
 
-<p>
-  <a href="https://zain-wz.github.io/said-el-mafia/download/mafia-v1.3.apk"><img alt="الإصدار 1.3" src="https://img.shields.io/badge/version-1.3-d99b4e"></a>
-  <a href="https://zain-wz.github.io/said-el-mafia/"><img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-3ddc84"></a>
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-8f7b6d"></a>
-</p>
+> 🤖 **صُنعت هذه اللعبة وموقعها بمساعدة الذكاء الاصطناعي.**
 
 | إنشاء الغرفة | اللوبي ورمز QR | الليل |
 |:---:|:---:|:---:|
@@ -87,27 +83,6 @@ sha256sum mafia-v1.3.apk
 4. يوزّع المضيف الأدوار ويضبط إعدادات الغرفة، ثم يبدأ اللعب.
 5. ليلاً ينفّذ كل دور إجراءه السري؛ نهاراً يناقش الجميع ويصوّت. المدينة تفوز بإبادة المافيا، والمافيا تفوز عندما تتساوى مع الأحياء. للمهرج والمراهن شروط فوز خاصة.
 
-## التشغيل من المصدر
-
-المتطلبات: **Node.js 22+** و**npm**.
-
-```bash
-npm install
-npm run dev
-```
-
-- المضيف على نفس الجهاز: `http://localhost:5173/?host=1`
-- الضيوف على الشبكة المحلية: `http://<عنوان-IP-للجهاز>:5173/`
-- خادم الـWebSocket والـAPI يعمل على المنفذ `8787`، وVite يمرّر `/ws` و`/api` إليه.
-
-نسخة إنتاج على الشبكة المحلية:
-
-```bash
-npm run build
-npm start
-# http://<IP>:8787/?host=1
-```
-
 ## بناء APK
 
 المتطلبات: **JDK 17**، **Android SDK** مع `build-tools/35.0.0` و`platforms/android-35`، وNode لبناء الواجهة أولاً.
@@ -119,25 +94,6 @@ ANDROID_HOME=/path/to/android-sdk ./android/build.sh
 ```
 
 البناء لا يستخدم Gradle: يمر عبر `aapt2` ثم `javac` ثم `d8` ثم `zipalign` ثم `apksigner`. يحتوي `android/` على غلاف WebView الأصلي، وخادم الشبكة المحلية، وخدمة الإشعار الأمامية، وماسح QR.
-
-## الاختبارات
-
-```bash
-npx tsc --noEmit
-node tests/engine-tests.cjs
-```
-
-تغطي الاختبارات (14 اختباراً) منطق الأدوار، ترحيل الملفات المحفوظة، الصورة والاسم، وقواعد فوز المراهن والمهرج والصياد.
-
-## بنية المشروع
-
-```text
-src/            واجهة React ومنطق اللعبة (engine, roles, screens, net)
-server/         خادم LAN للعب من المتصفح + تقديم dist
-android/        غلاف أندرويد الأصلي وبناء APK بلا Gradle
-docs/           موقع GitHub Pages: index, assets, shots, download/mafia-v1.3.apk
-tests/          اختبارات محرك اللعبة
-```
 
 ## الترخيص
 
