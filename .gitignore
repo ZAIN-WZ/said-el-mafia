@@ -1,0 +1,19 @@
+# تبعيات
+node_modules/
+
+# مخرجات البناء
+dist/
+android/build/
+android/assets/www/
+*.apk.idsig
+
+# ملفات محلية
+.env
+.env.*
+local.properties
+*.log
+.DS_Store
+Thumbs.db
+
+# ملفات مؤقتة
+/tmp/

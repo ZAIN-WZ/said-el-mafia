@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zain-wz.github.io/said-el-mafia/sitemap.xml

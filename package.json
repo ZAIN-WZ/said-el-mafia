@@ -1,0 +1,33 @@
+{
+  "name": "said-el-mafia",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "صيد المافيا — لعبة مافيا جماعية على شبكة محلية",
+  "scripts": {
+    "dev": "concurrently -k -n WEB,RELAY -c cyan,yellow \"vite --host 0.0.0.0\" \"node server/index.mjs\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "preview": "npm run build && node server/index.mjs"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/tajawal": "^5.3.1",
+    "nosleep.js": "^0.12.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
